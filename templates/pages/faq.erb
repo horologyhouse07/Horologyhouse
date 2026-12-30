@@ -1,0 +1,14 @@
+<section class="wrap page-head"><h1>Questions and answers</h1><p>Fit, care, leather and trade orders. If yours is not here, send it with an enquiry.</p></section>
+<div class="wrap faq">
+  <nav class="faq-nav" aria-label="Topics"><%- FAQ.each do |g| -%><a href="#<%= g['group'].downcase.gsub(/\W+/,'-') %>"><%= g['group'] %></a><%- end -%></nav>
+  <div>
+  <%- FAQ.each_with_index do |g,gi| -%>
+  <section id="<%= g['group'].downcase.gsub(/\W+/,'-') %>" class="acc"><h2><%= g['group'] %></h2>
+    <%- g['items'].each_with_index do |it,i| -%>
+    <details<%= ' open' if gi.zero? && i.zero? %>><summary><%= h it['q'] %><%= icon 'down' %></summary><div><p><%= h it['a'] %></p>
+      <%- if it['link'] -%><p><a href="<%= it['link'][0] %>"><%= it['link'][1] %></a></p><%- end -%>
+      <%- if it['diagram'] -%>
+      <svg class="lug" viewBox="0 0 520 250" role="img" aria-label="Diagram: lug width is the inside distance between the two lugs at the top of the watch case"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="260" cy="190" r="104"/><circle cx="260" cy="190" r="86" opacity=".35"/><path d="M186 117 180 62q0-8 8-8h14q8 0 8 8v38M334 117l6-55q0-8-8-8h-14q-8 0-8 8v38"/><path d="M210 74h100" stroke-dasharray="3 5"/></g><g stroke="#b3571b" stroke-width="2.5" fill="none"><path d="M210 30h100M210 22v16M310 22v16"/></g><text x="260" y="16" text-anchor="middle" fill="#8f4312" font-size="17">Lug width, for example 20 mm</text></svg><%- end -%></div></details>
+    <%- end -%></section>
+  <%- end -%></div>
+</div>

@@ -1,0 +1,18 @@
+<section class="wrap page-head"><h1>All straps</h1><p>Every strap is photographed in the same six views, so you can compare leathers fairly.</p></section>
+<div class="filters" data-filters>
+  <div class="wrap filters-in">
+    <div class="chips" role="group" aria-label="Filter by leather type">
+      <button type="button" aria-pressed="true" data-family="">All</button>
+      <%- FAMILIES.each do |k,t| -%><button type="button" aria-pressed="false" data-family="<%= k %>"><%= t %></button><%- end -%>
+    </div>
+    <div class="tones" role="group" aria-label="Filter by colour">
+      <%- TONES.each do |k,(t,c)| -%><button type="button" aria-pressed="false" data-tone="<%= k %>" aria-label="<%= t %>" title="<%= t %>" style="--c:<%= c %>"></button><%- end -%>
+    </div>
+  </div>
+</div>
+<section class="wrap" aria-label="Straps">
+  <p class="result" role="status" data-result><%= STRAPS.size %> straps</p>
+  <ul class="grid" data-grid><%- STRAPS.each do |s| -%><%= part 'card', s: s %><%- end -%></ul>
+  <div class="none" data-none hidden><p>No strap matches both filters yet.</p><button class="pill pill-line" type="button" data-clear>Clear filters</button></div>
+</section>
+<%= part 'trade' %>

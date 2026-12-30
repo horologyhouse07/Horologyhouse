@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title><%= h title %></title>
+<meta name="description" content="<%= h desc %>">
+<%- if noindex -%><meta name="robots" content="noindex"><%- end -%>
+<meta property="og:title" content="<%= h title %>"><meta property="og:description" content="<%= h desc %>"><meta property="og:type" content="website">
+<meta name="theme-color" content="<%= cls == 'dark-page' ? '#1a1310' : '#ececea' %>">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/Outfit-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=<%= VERSION %>">
+<script>
+document.documentElement.classList.add('js');
+</script>
+<script src="/assets/js/catalogue.js?v=<%= VERSION %>" defer></script>
+<script src="/assets/js/site.js?v=<%= VERSION %>" defer></script>
+</head>
+<body class="<%= cls %>">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" data-header>
+  <a class="brand" href="/" aria-label="Horology House, home"><%= mark %><span>Horology House</span></a>
+  <nav class="nav" aria-label="Main">
+    <%- [['straps','/straps/','Straps'],['leathers','/leathers/','Leathers'],['craft','/our-crafting-process/','Our craft'],['story','/our-story/','Our story'],['faq','/faq/','Questions']].each do |k,u,t| -%>
+    <a href="<%= u %>"<%= ' aria-current="page"' if nav == k %>><%= t %></a>
+    <%- end -%>
+  </nav>
+  <button class="pill pill-solid bag" type="button" data-open-list>Enquiry <span class="count" data-count aria-label="0 straps added">0</span></button>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-btn><span class="sr">Menu</span><i></i><i></i></button>
+</header>
+<div class="menu" id="menu" data-menu inert>
+  <nav aria-label="Mobile">
+    <%- [['/straps/','Straps'],['/leathers/','Leathers'],['/our-crafting-process/','Our craft'],['/our-story/','Our story'],['/faq/','Questions'],['/enquiry/','Send an enquiry']].each_with_index do |(u,t),i| -%>
+    <a href="<%= u %>" style="--i:<%= i %>"><%= t %></a>
+    <%- end -%>
+  </nav>
+</div>
+<main id="main">
+<%= body %>
+</main>
+<footer class="footer">
+  <div class="wrap footer-in">
+    <p class="footer-line">Leather straps for people who look at their watch twice.</p>
+    <div class="footer-cols">
+      <nav aria-label="Browse"><h2>Browse</h2><a href="/straps/">All straps</a><a href="/leathers/">Leathers</a><a href="/our-crafting-process/">Our crafting process</a><a href="/our-story/">Our story</a></nav>
+      <nav aria-label="Help"><h2>Help</h2><a href="/faq/">Questions and answers</a><a href="/leathers/#tanning">How tanning works</a><a href="/faq/#size-and-fit">Find your lug width</a></nav>
+      <div><h2>Trade</h2><a href="/enquiry/">Send an enquiry</a>
+        <%- if !SITE['email'].empty? -%><a href="mailto:<%= h SITE['email'] %>"><%= h SITE['email'] %></a><%- end -%>
+        <%- if !SITE['whatsapp'].empty? -%><a href="https://wa.me/<%= SITE['whatsapp'].gsub(/\D/,'') %>">WhatsApp</a><%- end -%>
+        <%- if !SITE['instagram'].empty? -%><a href="<%= h SITE['instagram'] %>">Instagram</a><%- end -%>
+        <%- if !SITE['address'].empty? -%><p><%= h SITE['address'] %></p><%- end -%></div>
+    </div>
+    <div class="footer-mark" aria-hidden="true"><%= mark %><span>Horology House</span></div>
+    <p class="footer-small"><span>&copy; <%= Time.now.year %> Horology House</span><a href="/privacy/">Privacy</a></p>
+  </div>
+</footer>
+<dialog class="drawer" data-drawer aria-labelledby="drawer-h">
+  <div class="drawer-in">
+    <div class="drawer-top"><h2 id="drawer-h">Your enquiry</h2><button class="round" type="button" data-close aria-label="Close"><%= icon 'close' %></button></div>
+    <div class="drawer-list" data-list></div>
+    <div class="drawer-foot" data-list-foot><a class="pill pill-solid big" href="/enquiry/">Continue to enquiry</a><p>No payment. We reply with prices and lead time.</p></div>
+  </div>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,27 @@
+[
+ {"group":"Size and fit","items":[
+  {"q":"How do I find my lug width?","a":"Lug width is the gap between the two arms of the watch case where the strap sits. Measure from the inside edge of one lug to the inside edge of the other, in millimetres. It is almost always a whole number, and the strap needs to match it exactly.","diagram":true},
+  {"q":"What if my watch falls between two sizes?","a":"Check the measurement again with a caliper, or look up the model's lug width from the maker. If it really does sit between sizes, tell us the watch and we will advise before anything is made."},
+  {"q":"Will a straight strap fit a watch that came on a bracelet?","a":"Often, yes. If the bracelet joins the case with ordinary spring bars between two lugs, a straight strap of the right width will usually fit. Integrated bracelets, which flow into the case, normally need a strap made for that watch."},
+  {"q":"Which strap length do I need?","a":"It depends on your wrist size and how long the watch is from lug to lug. A larger watch needs a shorter strap for the same wrist. Send us both measurements and we will suggest a length."},
+  {"q":"Can I use the buckle from my original strap?","a":"Usually, as long as its inside width matches the buckle end of the new strap. Measure the space between the two arms of the buckle and include it in your enquiry."}
+ ]},
+ {"group":"Changing a strap","items":[
+  {"q":"Do I need tools to change the strap?","a":"Not to fit ours. The straps shown here have quick-release spring bars: slide the small lever, place the bar between the lugs and let go. You may need a spring bar tool to take the old strap or bracelet off."},
+  {"q":"Will changing the strap affect my watch warranty?","a":"Changing a strap does not alter the watch itself, so it normally makes no difference. The maker's own warranty terms always decide, so check those if you are unsure."}
+ ]},
+ {"group":"Leather and care","items":[
+  {"q":"What is the difference between vegetable and chrome tanning?","a":"Vegetable tanning uses tannins from bark and plants. It is slow, and the leather starts firmer and changes most with age. Chrome tanning uses mineral salts. It is faster, and the leather tends to be softer, more even in colour and better with water. Neither is simply better.","link":["/leathers/#tanning","Compare the two"]},
+  {"q":"What is patina?","a":"Patina is the change in colour and shine that leather picks up from light, skin and handling. Smooth vegetable-tanned leathers show it most. Suede and nubuck age too, but in a softer, less glossy way."},
+  {"q":"Can I get the strap wet?","a":"No leather is waterproof. A few drops are fine: blot them and let the strap dry flat, away from heat. Take the strap off before swimming, showering or heavy exercise."},
+  {"q":"How do I look after it?","a":"Give the strap a day off between wears so it can dry out. Wipe smooth leather with a soft dry cloth, and use a small amount of neutral leather cream a few times a year. Brush suede and nubuck with a soft suede brush and keep cream off them."},
+  {"q":"Why does my strap look slightly different from the photo?","a":"Because it is a natural material. Grain, scale pattern and shade vary from hide to hide, most of all in ostrich, stag and shark. We see that as part of the point."}
+ ]},
+ {"group":"Trade orders","items":[
+  {"q":"How do I order?","a":"Add the straps you like to your enquiry, tell us roughly how many you need and in which widths, and send it. We reply with prices, lead time and any questions.","link":["/enquiry/","Start an enquiry"]},
+  {"q":"What is the minimum order?","a":"It depends on the leather, the number of colours and any custom work, so we confirm it with your quote."},
+  {"q":"Can you make straps in other widths or colours?","a":"The width in each listing is simply the one we photographed. Tell us the widths and colours you need and we will confirm what is possible in that leather."},
+  {"q":"Can you put our name on the straps?","a":"Tell us where you would like your name and send your logo. We will confirm what is possible in the leather you choose."},
+  {"q":"Do exotic leathers need import papers?","a":"Some species do, and the rules depend on the country you are importing to. Tell us the destination and we will confirm which papers apply before you commit to an order."}
+ ]}
+]

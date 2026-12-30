@@ -1,0 +1,46 @@
+<%- sib = straps_in(l['slug']); others = STRAPS.reject { |x| x['leather'] == l['slug'] }.select { |x| x['tone'] == s['tone'] }.first(4)
+others += STRAPS.reject { |x| x['leather'] == l['slug'] || others.include?(x) }.first(4 - others.size) if others.size < 4
+views = VIEWS.to_a; views.insert(2, ['worn', 'On the wrist']) if worn?(s) -%>
+<section class="wrap product">
+  <div class="gallery" data-gallery>
+    <div class="gal-track" data-gal-track tabindex="0" aria-label="Photos of this strap">
+    <%- views.each_with_index do |(v,t),i| w = v == 'worn' -%>
+      <button type="button" class="frame gal-item<%= ' gal-worn' if w %>"<%= ' data-morph="strap-photo"' if i.zero? %> data-zoom="<%= i %>" data-src="/img/<%= s['slug'] %>/<%= w ? "worn-full.avif?v=#{worn_v(s)}" : "#{v}-1500.avif" %>" data-label="<%= t %>" aria-label="Enlarge photo: <%= t %>"><%= w ? worn_pic(s, sizes: '(min-width:821px) 60vw, 100vw') : pic(s['slug'], v, sizes: '(min-width:900px) 32vw, 100vw', eager: i.zero?) %></button>
+    <%- end -%>
+    </div>
+    <p class="gal-count" aria-hidden="true"><span data-gal-now>1</span> of <%= views.size %></p>
+  </div>
+  <div class="info">
+    <div class="info-in">
+      <p class="info-up"><a href="/leathers/<%= l['slug'] %>/"><%= h l['tag'] %></a></p>
+      <h1><%= h full(s) %><span><%= h s['colour'] %></span></h1>
+      <p class="info-desc"><%= h l['short'] %></p>
+      <%- if sib.size > 1 -%>
+      <div class="sibs"><h2><%= sib.size %> colours in this leather</h2><ul>
+        <%- sib.each do |x| -%><li><a href="/straps/<%= x['slug'] %>/"<%= ' aria-current="true"' if x == s %> aria-label="<%= h [x['style'], x['colour']].reject{|v| v.to_s.empty?}.join(' ') %>" title="<%= h [x['style'], x['colour']].reject{|v| v.to_s.empty?}.join(' ') %>"><%= swatch x, 52 %></a></li><%- end -%>
+      </ul></div>
+      <%- end -%>
+      <button class="pill pill-solid big add" type="button" data-add="<%= s['slug'] %>"><span class="add-a"><%= icon 'plus' %>Add to enquiry</span><span class="add-b"><%= icon 'check' %>Added</span></button>
+      <p class="info-note">Prices, widths and lead time are confirmed when we reply.</p>
+      <dl class="spec">
+        <div><dt>Leather</dt><dd><%= h l['name'] %></dd></div>
+        <%- if l['tanning'] -%><div><dt>Tanning</dt><dd><a href="/leathers/#tanning"><%= h l['tanning'] %></a></dd></div><%- end -%>
+        <div><dt>Lining</dt><dd><%= h l['lining'] %></dd></div>
+        <div><dt>Stitching</dt><dd><%= h s['stitch'] %></dd></div>
+        <div><dt>Fitting</dt><dd>Quick-release spring bars</dd></div>
+        <div><dt>Width shown</dt><dd><%= s['width'] %> mm</dd></div>
+        <div><dt>Reference</dt><dd><%= s['ref'] %></dd></div>
+      </dl>
+      <div class="acc">
+        <details><summary>About this leather<%= icon 'down' %></summary><div><p><%= h l['desc'] %></p></div></details>
+        <details><summary>Care<%= icon 'down' %></summary><div><p><%= h CARE[l['care']] %></p></div></details>
+        <details><summary>Will it fit my watch?<%= icon 'down' %></summary><div><p>Measure the gap between the lugs of your watch in millimetres. The strap width has to match it exactly.</p><p><a href="/faq/#size-and-fit">How to measure</a></p></div></details>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="wide-band" aria-label="<%= h name(s) %>, full view"><div class="frame settle"><%= pic s['slug'], 'wide', sizes: '100vw' %></div></section>
+<section class="wrap more"><div class="sec-head"><h2>Similar in colour, different in feel</h2><a class="text-link" href="/straps/">See all straps</a></div>
+  <ul class="grid"><%- others.each do |x| -%><%= part 'card', s: x %><%- end -%></ul></section>
+<dialog class="zoom" data-zoom-box aria-label="Enlarged photo"><img alt=""><p></p>
+  <button class="round z-prev" type="button" aria-label="Previous photo"><%= icon 'left' %></button><button class="round z-next" type="button" aria-label="Next photo"><%= icon 'right' %></button><button class="round z-close" type="button" aria-label="Close"><%= icon 'close' %></button></dialog>

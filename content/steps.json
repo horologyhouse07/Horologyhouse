@@ -1,0 +1,20 @@
+[
+ {"stage":"Prepare","title":"Choosing the hide","text":"We look at the whole skin first: its grain, its colour and any marks. Those decide which parts become straps and which are left out.","at":[52,50,1.0]},
+ {"stage":"Prepare","title":"Rough cutting","text":"Panels are cut a little larger than the finished strap, following the direction the leather stretches least.","at":[56,58,1.1]},
+ {"stage":"Prepare","title":"Splitting","text":"Each panel passes a blade that takes it down to an even thickness. Too thick and the strap feels stiff. Too thin and it loses its shape.","at":[52,50,1.1]},
+ {"stage":"Prepare","title":"Skiving the ends","text":"The ends are pared down by hand to a fine taper, so the leather can fold around the spring bar and buckle without a lump.","at":[48,50,1.1]},
+ {"stage":"Prepare","title":"Stamping the lining","text":"The width and the leather are pressed into the lining. It is the part only the wearer sees.","at":[50,50,1.12]},
+ {"stage":"Build","title":"Adding a core","text":"A thin reinforcing layer is laid behind the outer leather. It stops the strap stretching over years of being buckled and unbuckled.","at":[50,54,1.1]},
+ {"stage":"Build","title":"Shaping the padding","text":"On padded styles, a strip of leather is shaped into a low dome. It gives the strap its rounded profile and is left out of flat styles.","at":[52,46,1.1]},
+ {"stage":"Build","title":"Bringing the layers together","text":"Outer leather, core, padding and lining are glued, pressed and left to set as one piece.","at":[54,44,1.08]},
+ {"stage":"Build","title":"Cutting the final outline","text":"Only now is the strap cut to its true shape: the taper, the tip and the exact width between the lugs.","at":[54,47,1.12]},
+ {"stage":"Stitch","title":"Marking every stitch","text":"A pricking iron sets a row of evenly spaced slits along the edge. The spacing is fixed here, before any thread goes in.","at":[50,48,1.1]},
+ {"stage":"Stitch","title":"Saddle stitching by hand","text":"One thread, two needles. Both pass through every hole from opposite sides, so each stitch is locked by the next. If one ever wears through, its neighbours still hold.","at":[50,48,1.1]},
+ {"stage":"Finish","title":"Creasing the edge","text":"A warm iron draws a fine line just inside the outline. It tidies the edge and frames the leather.","at":[52,52,1.15]},
+ {"stage":"Finish","title":"Sealing the edges","text":"The cut sides are painted, sanded and painted again until the layers read as a single smooth edge.","at":[54,46,1.18]},
+ {"stage":"Finish","title":"Fitting the keepers","text":"Two loops hold the tail in place: one fixed near the buckle and one that slides.","at":[48,57,1.3]},
+ {"stage":"Finish","title":"Punching the holes","text":"The holes are spaced evenly along the centre line. This step cannot be undone, so it is measured twice.","at":[52,48,1.1]},
+ {"stage":"Finish","title":"Setting the buckle","text":"The strap is notched for the tongue, wrapped around the bar and closed.","at":[50,62,1.42]},
+ {"stage":"Finish","title":"Fitting quick-release bars","text":"A small slot in the lining gives access to the lever, so the strap can be changed by hand without tools.","at":[48,54,1.2]},
+ {"stage":"Finish","title":"The last look","text":"Width, stitching, edges, holes and hardware are checked one more time. If something is off, it does not leave the bench.","at":[50,58,1.08]}
+]

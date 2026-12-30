@@ -1,0 +1,13 @@
+# Private: enquiries people have sent
+enquiries/
+# Kept on this Mac only
+Website screenshots/
+Horology House website screenshots.zip
+Horology House website video.mp4
+.claude/
+.DS_Store
+*.part.*
+*.cut.png
+# Made by build.rb and export.rb. The finished website is on the gh-pages branch.
+public/
+online/

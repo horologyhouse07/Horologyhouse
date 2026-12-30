@@ -1,0 +1,23 @@
+<svg class="craft-svg" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" data-svg>
+  <defs>
+    <pattern id="fib" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path d="M0 4.5h5" stroke="#000" stroke-opacity=".16" stroke-width="1.2"/></pattern>
+    <pattern id="wov" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 2h8M0 6h8M2 0v8M6 0v8" stroke="#8d8271" stroke-width=".9"/></pattern>
+  </defs>
+  <g class="s-split"><path class="rest" d="M70 318h460v46H70z" fill="#6d4227"/><path class="rest" d="M70 318h460v46H70z" fill="url(#fib)"/><path d="M70 268h460v50H70z" fill="#b5652a"/><path d="M70 268h460v50H70z" fill="url(#fib)"/><path d="M70 268h460v7H70z" fill="#d98b48"/><g class="blade"><path d="M-420 292-20 300 60 318-420 330z" fill="#cfc9c1"/><path d="M-20 300 60 318-24 319.500z" fill="#fff"/></g></g>
+  <g class="s-skive"><path class="full" d="M70 276h460v52H70z" fill="#b5652a"/><path class="tapered" d="M70 276h460v6c-40 34-90 46-140 46H210c-50 0-100-12-140-46z" fill="#b5652a"/><path class="tapered" d="M70 276h460v6c-40 34-90 46-140 46H210c-50 0-100-12-140-46z" fill="url(#fib)"/><path d="M70 276h460v7H70z" fill="#d98b48"/><path class="shav a" d="M96 350c20-12 52-6 60 8" /><path class="shav b" d="M446 356c16-14 50-14 62 0"/></g>
+  <g class="s-build">
+    <g class="b-line"><path d="M80 380h440v26H80z" fill="#e0b98f"/><path d="M80 380h440v26H80z" fill="url(#fib)"/></g>
+    <g class="b-pad"><path d="M130 372c60-46 280-46 340 0z" fill="#8a5434"/><path d="M130 372c60-46 280-46 340 0z" fill="url(#fib)"/></g>
+    <g class="b-core"><path d="M80 372h50c60-50 280-50 340 0h50v-9h-46c-66-50-282-50-348 0H80z" fill="#eee6d8"/><path d="M80 372h50c60-50 280-50 340 0h50v-9h-46c-66-50-282-50-348 0H80z" fill="url(#wov)"/></g>
+    <g class="b-top"><path d="M80 361h46c66-50 282-50 348 0h46v-26h-40c-74-54-286-54-360 0H80z" fill="#b5652a"/><path d="M80 361h46c66-50 282-50 348 0h46v-26h-40c-74-54-286-54-360 0H80z" fill="url(#fib)"/><path d="M80 335h40c74-54 286-54 360 0h40v5h-39c-75-53-287-53-362 0H80z" fill="#d98b48"/></g>
+  </g>
+  <g class="s-stitch">
+    <path d="M0 262h600v96H0z" fill="#b5652a"/><path d="M0 262h600v96H0z" fill="url(#fib)"/><path d="M0 262h600v9H0z" fill="#d98b48"/><path d="M0 326h600v32H0z" fill="#e0b98f"/>
+    <g class="holes" stroke="#2a160c" stroke-width="5"><%- 7.times do |i| -%><path d="M<%= 90 + i*70 %> 262v96"/><%- end -%></g>
+    <%- a = (0..6).map { |i| x = 90 + i*70; i.even? ? "L#{x-6} 254 L#{x} 262 V358 L#{x+6} 366" : "L#{x-6} 366 L#{x} 358 V262 L#{x+6} 254" }.join(' ')
+        b = (0..6).map { |i| x = 90 + i*70; i.even? ? "L#{x-6} 366 L#{x} 358 V262 L#{x+6} 254" : "L#{x-6} 254 L#{x} 262 V358 L#{x+6} 366" }.join(' ')
+        [["M20 252 #{a} L580 372", 't1'], ["M20 368 #{b} L580 248", 't2']].each do |d, c| -%>
+    <path class="th <%= c %>" pathLength="100" d="<%= d %>"/><path class="needle" d="M-6-3.500 40-1.200 46 0 40 1.200-6 3.500z" style='offset-path:path("<%= d %>")'/>
+    <%- end -%>
+  </g>
+</svg>

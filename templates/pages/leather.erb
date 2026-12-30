@@ -1,0 +1,24 @@
+<%- sib = straps_in(l['slug']); worn = worn_in(l['slug']) -%>
+<section class="wrap lead">
+  <div class="lead-img frame" data-morph="leather-photo"><%= pic l['cover'], 'close', sizes: '(min-width:900px) 50vw, 100vw', eager: true %></div>
+  <div class="lead-t"><p class="info-up"><%= h l['tag'] %></p><h1><%= h l['name'] %></h1><p class="lead-d"><%= h l['desc'] %></p>
+    <dl class="spec">
+      <%- if l['tanning'] -%><div><dt>Tanning</dt><dd><a href="/leathers/#tanning"><%= h l['tanning'] %></a></dd></div><%- end -%>
+      <div><dt>Lining</dt><dd><%= h l['lining'] %></dd></div>
+      <%- if l['finish'] -%><div><dt>Finish</dt><dd><%= h l['finish'] %></dd></div><%- end -%>
+      <div><dt>Stitching</dt><dd>Saddle-stitched by hand</dd></div></dl>
+    <ul class="points"><%- l['points'].each do |p| -%><li><%= h p %></li><%- end -%></ul></div>
+</section>
+<%- if worn.size == 1 -%>
+<section class="wrap worn" aria-labelledby="worn-h">
+  <div class="worn-t"><h2 id="worn-h">On the wrist</h2><p>Shown in <%= h worn[0]['colour'].downcase %>.</p><a class="text-link" href="/straps/<%= worn[0]['slug'] %>/">See this strap</a></div>
+  <div class="frame settle"><%= worn_pic worn[0], sizes: '(min-width:821px) 64vw, 92vw' %></div>
+</section>
+<%- elsif worn.any? -%>
+<section class="wrap worn-more" aria-labelledby="worn-h"><h2 id="worn-h">On the wrist</h2>
+  <ul><%- worn.each do |x| -%><li><a href="/straps/<%= x['slug'] %>/"><span class="frame settle"><%= worn_pic x, sizes: '(min-width:821px) 46vw, 92vw' %></span><span class="card-t"><%= h full(x) %></span><span class="card-c"><%= h x['colour'] %></span></a></li><%- end -%></ul>
+</section>
+<%- end -%>
+<section class="wrap more"><h2><%= sib.size == 1 ? 'The strap' : "#{sib.size} straps in this leather" %></h2><ul class="grid<%= ' few' if sib.size < 3 %>"><%- sib.each do |x| -%><%= part 'card', s: x %><%- end -%></ul></section>
+<section class="wrap care-row"><div class="frame settle"><%= pic l['cover'], 'hand', sizes: '(min-width:900px) 46vw, 92vw' %></div><div><h2>Looking after it</h2><p><%= h CARE[l['care']] %></p><a class="text-link" href="/faq/#leather-and-care">More about care</a></div></section>
+<a class="next-l" href="/leathers/<%= nxt['slug'] %>/"><span class="wrap"><span class="next-a">Next leather</span><span class="next-n"><%= h nxt['name'] %></span></span><span class="frame"><%= pic nxt['cover'], 'close', sizes: '(min-width:900px) 34vw, 60vw' %></span></a>

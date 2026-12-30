@@ -1,0 +1,17 @@
+<section class="wrap enq" data-enq>
+  <div class="enq-l"><h1>Send an enquiry</h1><p>Tell us what you need and we will reply with prices, widths and lead time.</p>
+    <div class="enq-list" data-list data-list-full></div>
+    <noscript><p>To build a list of straps, please turn on JavaScript. You can still describe what you need in the message.</p></noscript></div>
+  <form class="form" action="/api/enquiry" method="post" novalidate data-form>
+    <div class="f-err" role="alert" tabindex="-1" data-form-err hidden></div>
+    <div class="f2"><label>Your name<input name="name" autocomplete="name" required></label><label>Company<input name="company" autocomplete="organization" required></label></div>
+    <div class="f2"><label>Email<input name="email" type="email" autocomplete="email" inputmode="email" required></label><label>Country<input name="country" autocomplete="country-name" required></label></div>
+    <fieldset><legend>You are buying for</legend><div class="chips"><%- ['A watch brand','A shop','Distribution','A collection','Something else'].each_with_index do |t,i| -%><label class="chip"><input type="radio" name="buying_for" value="<%= t %>"<%= ' checked' if i.zero? %>><span><%= t %></span></label><%- end -%></div></fieldset>
+    <div class="f2"><label><span>Widths needed <em>optional</em></span><input name="widths" placeholder="For example 18, 20 and 22 mm"></label><label><span>Rough quantity <em>optional</em></span><input name="quantity" inputmode="numeric"></label></div>
+    <label><span>Message <em>optional</em></span><textarea name="message" rows="5"></textarea></label>
+    <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <button class="pill pill-solid big" type="submit" data-send><span>Send enquiry</span></button>
+    <p class="info-note">We use your details only to answer you. <a href="/privacy/">Privacy</a></p>
+  </form>
+  <div class="sent" tabindex="-1" data-sent hidden><h2>Thank you. Your enquiry is in.</h2><p>We will reply to <strong data-sent-to></strong>.</p><a class="pill pill-solid big" href="/straps/">Back to the straps</a></div>
+</section>

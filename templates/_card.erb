@@ -1,0 +1,7 @@
+<%- l = leather(s['leather']) -%>
+<li class="card" data-family="<%= l['family'] %>" data-tone="<%= s['tone'] %>" data-slug="<%= s['slug'] %>">
+  <a href="/straps/<%= s['slug'] %>/">
+    <span class="frame"><%= pic s['slug'], 'flat', sizes: '(min-width:1100px) 23vw, (min-width:700px) 31vw, 46vw' %><%= pic s['slug'], 'crossed', sizes: '(min-width:1100px) 23vw, (min-width:700px) 31vw, 46vw', alt: '', cls: 'alt' %></span>
+    <span class="card-t"><%= h full(s) %></span><span class="card-c"><%= h s['colour'] %></span>
+  </a>
+</li>

@@ -1,0 +1,20 @@
+<%- layers = [['Lining','Soft leather against the skin, stamped with its width.','lining',4],['Core','A thin reinforcing layer that stops the strap stretching.','core',2],['Padding','A shaped strip that gives padded styles their gentle dome.','pad',5],['Outer leather','The part everyone sees, chosen for its grain and colour.','top',3]] -%>
+<section class="explode" data-explode aria-labelledby="ex-h">
+  <div class="explode-pin">
+    <div class="wrap explode-grid">
+      <div class="explode-copy">
+        <h2 id="ex-h">There is more to a strap than the leather you see</h2>
+        <ol class="explode-list">
+          <%- layers.reverse.each_with_index do |(t,x,_,_),i| -%><li data-ex="<%= i %>"><strong><%= t %></strong><span><%= x %></span></li><%- end -%>
+        </ol>
+        <a class="text-link" href="/our-crafting-process/">Follow all <%= STEPS.size %> steps</a>
+      </div>
+      <div class="explode-stage" aria-hidden="true">
+        <div class="stack">
+          <span class="lay shade"></span>
+          <%- layers.each_with_index do |(_,_,k,n),i| n.times do |j| -%><span class="lay <%= k %><%= ' face' if j == n-1 %>" style="--l:<%= i %>;--j:<%= j %>"></span><%- end; end -%>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

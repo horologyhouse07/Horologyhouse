@@ -1,0 +1,36 @@
+<section class="wrap page-head"><h1>Leathers</h1><p>Some are quiet, some are not. Start with the surface you like, then see what it is, how it was tanned and how it will age.</p></section>
+<ul class="wrap lgrid">
+  <%- LEATHERS.each_with_index do |l,i| -%>
+  <li class="l<%= i % 6 %>"><a href="/leathers/<%= l['slug'] %>/"><span class="frame"><%= pic l['cover'], 'close', sizes: '(min-width:900px) 40vw, 92vw', eager: i < 2 %><%= worn_pic(worn_in(l['slug'])[0], sizes: '56vw', alt: '', cls: 'alt') if worn_in(l['slug']).any? %></span><span class="lg-t"><%= h l['name'] %></span><span class="lg-c"><%= h l['short'] %></span></a></li>
+  <%- end -%>
+</ul>
+<section class="tan" id="tanning" data-tan data-on="veg" aria-labelledby="tan-h">
+  <div class="wrap">
+    <div class="tan-head"><h2 id="tan-h">Two ways to turn a hide into leather</h2>
+      <div class="switch on-dark" role="group" aria-label="Choose a tanning method" data-switch><span class="switch-thumb" data-thumb></span><button type="button" aria-pressed="true" data-tan-go="veg">Vegetable</button><button type="button" aria-pressed="false" data-tan-go="chrome">Chrome</button></div></div>
+    <div class="tan-grid">
+      <div class="tan-img frame"><%= pic 'shell-cordovan-whisky', 'close', sizes: '(min-width:900px) 40vw, 92vw', cls: 'veg', alt: 'Vegetable-tanned shell cordovan in whisky' %><%= pic 'goat-velvet-moss', 'close', sizes: '(min-width:900px) 40vw, 92vw', cls: 'chrome', alt: 'Chrome-tanned goat velvet in moss green' %></div>
+      <dl class="tan-dl">
+        <%- [['How it works','Hides rest in baths of tannins drawn from bark and plants, then dry slowly.','Hides are treated with chromium salts, which work through the leather much faster.'],
+             ['How it feels','Firmer at the start. It softens and takes the shape of your wrist.','Softer and more flexible from the first day.'],
+             ['How it ages','Deepens in colour and gains a shine with wear. This is patina.','Stays close to its original colour for longer.'],
+             ['Water and scratches','Marks more easily, though light marks often blend in over time.','Generally copes better with a splash or a scuff. It is still not waterproof.'],
+             ['In our range', LEATHERS.select{|l| l['tanning']=='Vegetable-tanned'}.map{|l| l['name']}.join(', '), LEATHERS.select{|l| l['tanning']=='Chrome-tanned'}.map{|l| l['name']}.join(', ')]].each do |t,a,b| -%>
+        <div><dt><%= t %></dt><dd class="veg"><%= h a %></dd><dd class="chrome"><%= h b %></dd></div>
+        <%- end -%>
+      </dl>
+    </div>
+  </div>
+</section>
+<section class="wrap gloss" aria-labelledby="gl-h">
+  <h2 id="gl-h">How to read a leather</h2>
+  <dl>
+    <%- [['Texture','How the surface looks and feels. It can be smooth, naturally grained, pressed with a pattern, brushed to a nap, or scaled.'],
+         ['Pull-up','The lighter tone that appears when oiled or waxed leather is bent, as the oils move away from the fold.'],
+         ['Shine','How much light the surface returns. Smooth vegetable-tanned leather often starts matte and gains shine with wear.'],
+         ['Pliability','How easily it bends. The build matters too: a stiff core can firm up a soft leather, and thinning can relax a stiff one.'],
+         ['Water resistance','How long it holds out against a splash. No leather is waterproof, and soaking changes all of them.'],
+         ['Patina','The colour and glow that come from light, skin and time. It is the reason two identical straps will not stay identical.']].each do |t,x| -%><div><dt><%= t %></dt><dd><%= x %></dd></div><%- end -%>
+  </dl>
+</section>
+<%= part 'trade' %>

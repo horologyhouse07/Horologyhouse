@@ -1,0 +1,18 @@
+<%- stages = STEPS.map { |s| s['stage'] }.uniq
+intro = {'Prepare'=>'The hide is sorted, cut and thinned.','Build'=>'Layers go together to give the strap its body.','Stitch'=>'Everything is joined by hand.','Finish'=>'Edges, holes and hardware.'} -%>
+<section class="wrap craft-head"><h1>Our crafting process</h1><p>A strap is small, but there are eighteen steps between the hide and the wrist. This is what happens in each one.</p>
+  <nav class="stage-nav" aria-label="Stages"><%- stages.each do |g| -%><a href="#step-<%= STEPS.index { |s| s['stage'] == g } + 1 %>"><%= g %></a><%- end -%></nav></section>
+<section class="craft wrap" data-craft>
+  <div class="craft-view"><div class="craft-frame frame" data-craft-frame>
+    <%- STEPS.each_with_index do |s,i| next if s['svg'] -%><div class="cam" data-cam="<%= i+1 %>"><%= step_pic i+1, eager: i.zero? %></div><%- end -%>
+    <%- if STEPS.any? { |s| s['svg'] } -%><%= part 'scenes' %><%- end -%>
+    <p class="craft-count" aria-hidden="true"><span data-craft-now>1</span> of <%= STEPS.size %></p><i class="craft-bar" aria-hidden="true"></i></div></div>
+  <ol class="craft-steps">
+    <%- STEPS.each_with_index do |s,i| first = i.zero? || STEPS[i-1]['stage'] != s['stage'] -%>
+    <li id="step-<%= i+1 %>" data-step="<%= i+1 %>"<%- if s['svg'] %> data-scene="<%= s['svg'] %>"<% else %> data-at="<%= s['at'].join(',') %>"<% end -%>>
+      <%- if first -%><p class="stage"><strong><%= s['stage'] %></strong> <%= intro[s['stage']] %></p><%- end -%>
+      <h2><span><%= i+1 %></span><%= h s['title'] %></h2><p><%= h s['text'] %></p></li>
+    <%- end -%>
+  </ol>
+</section>
+<%= part 'trade' %>
