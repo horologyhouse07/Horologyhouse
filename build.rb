@@ -62,11 +62,28 @@ def render(file, locals = {})
   ERB.new(File.read(file), nil, '-').result(b)
 end
 def part(n, locals = {}) render("templates/_#{n}.erb", locals) end
+# What Google reads about each page: the site's name on the home page, and where a page sits on the others.
+def facts(path, title)
+  top = SITE['url']
+  data = if path == '/'
+    [{ '@type'=>'WebSite', '@id'=>"#{top}/#website", 'name'=>SITE['name'], 'url'=>"#{top}/", 'publisher'=>{ '@id'=>"#{top}/#organization" } },
+     { '@type'=>'Organization', '@id'=>"#{top}/#organization", 'name'=>SITE['name'], 'url'=>"#{top}/", 'logo'=>"#{top}/favicon.svg" }]
+  elsif (m = path.match(%r{\A/(straps|leathers)/[^/]+/\z}))
+    crumbs = [[m[1] == 'straps' ? 'All straps' : 'Leathers', "/#{m[1]}/"], [title.split(' | ').first, path]]
+    [{ '@type'=>'BreadcrumbList', 'itemListElement'=>crumbs.each_with_index.map { |(n, u), i| { '@type'=>'ListItem', 'position'=>i + 1, 'name'=>n, 'item'=>top + u } } }]
+  end
+  data ? %(<script type="application/ld+json">#{JSON.generate('@context'=>'https://schema.org', '@graph'=>data).gsub('</', '<\\/')}</script>) : ''
+end
+$listed = [] # pages for the sitemap, each with its own photos
 def page(path, template, title:, desc:, nav: nil, cls: '', noindex: false, locals: {})
   body = render("templates/pages/#{template}.erb", locals)
   html = render('templates/layout.erb', body: body, title: title, desc: desc, nav: nav, path: path, cls: cls, noindex: noindex)
   file = path.end_with?('.html') ? "#{OUT}#{path}" : "#{OUT}#{path}index.html"
   FileUtils.mkdir_p File.dirname(file); File.write(file, html); $pages = $pages.to_i + 1
+  return if noindex
+  photos = html[/<main.*<\/main>/m].to_s.scan(/<img[^>]* src="(\/img\/[^"]+\.jpg[^"]*)"/).flatten.uniq
+  photos.select! { |i| i.start_with?("/img/#{locals[:s]['slug']}/") } if locals[:s] # leave out the other straps shown further down
+  $listed << [path, photos]
 end
 
 system('/usr/bin/ruby', 'photos.rb') or abort('Photos could not be prepared')
@@ -89,4 +106,7 @@ page '/faq/', 'faq', title: "Questions and answers | #{HH}", desc: 'Lug width, s
 page '/enquiry/', 'enquiry', title: "Send an enquiry | #{HH}", desc: 'Tell us which straps, widths and quantities you need.', nav: 'enquiry'
 page '/privacy/', 'privacy', title: "Privacy | #{HH}", desc: 'How we handle the details you send us.', noindex: true
 page '/404.html', '404', title: "Page not found | #{HH}", desc: 'This page does not exist.', noindex: true
+File.write("#{OUT}/sitemap.xml", %(<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n) +
+  $listed.map { |u, photos| "<url><loc>#{SITE['url']}#{u}</loc>#{photos.map { |i| "<image:image><image:loc>#{SITE['url']}#{i}</image:loc></image:image>" }.join}</url>\n" }.join + "</urlset>\n")
+File.write("#{OUT}/robots.txt", "User-agent: *\nDisallow: /api/\n\nSitemap: #{SITE['url']}/sitemap.xml\n")
 puts "Built #{$pages} pages, #{STRAPS.size} straps, #{LEATHERS.size} leathers."
