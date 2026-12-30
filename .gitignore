@@ -8,6 +8,5 @@ Horology House website video.mp4
 .DS_Store
 *.part.*
 *.cut.png
-# Made by build.rb and export.rb. The finished website is on the gh-pages branch.
-public/
+# The copy for the GitHub address, made by export.rb. It is on the gh-pages branch.
 online/
