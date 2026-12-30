@@ -170,8 +170,8 @@ if(form){(function(){
   var need=$$('[required]',form);need.forEach(function(f){f.addEventListener('blur',function(){if(f.value||f.getAttribute('aria-invalid')==='true')check(f)})});
   form.addEventListener('submit',function(e){e.preventDefault();err.hidden=true;var bad=need.filter(function(f){return !check(f)});if(bad.length){bad[0].focus();return}
     var d={};new FormData(form).forEach(function(v,k){d[k]=v});d.straps=load().map(function(s){return{ref:cat[s].ref,name:cat[s].name+', '+cat[s].colour}});btn.disabled=true;btn.firstElementChild.textContent='Sending';
-    fetch('/api/enquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){if(!r.ok)throw 0;$('[data-sent-to]').textContent=d.email;form.hidden=true;$('.enq-l').hidden=true;var s=$('[data-sent]');s.hidden=false;save([]);scrollTo({top:0});s.focus({preventScroll:true})})
-    .catch(function(){err.textContent='Your enquiry was not sent. Check your connection and try again. Nothing you typed has been lost.';err.hidden=false;err.focus();btn.disabled=false;btn.firstElementChild.textContent='Send enquiry'})});
+    fetch('/api/enquiry/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){if(!r.ok)throw r.status;$('[data-sent-to]').textContent=d.email;form.hidden=true;$('.enq-l').hidden=true;var s=$('[data-sent]');s.hidden=false;save([]);scrollTo({top:0});s.focus({preventScroll:true})})
+    .catch(function(x){err.textContent='Your enquiry was not sent. '+(typeof x==='number'?'Please try again in a few minutes.':'Check your connection and try again.')+' Nothing you typed has been lost.';err.hidden=false;err.focus();btn.disabled=false;btn.firstElementChild.textContent='Send enquiry'})});
 })()}
 renderLists();tick();
 }
