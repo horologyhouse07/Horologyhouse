@@ -125,7 +125,7 @@ body:has(.film) .site-header::before{opacity:1}
 
 /* origin */
 .origin{padding-block:var(--sec);display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gap);align-items:start}
-.origin-text{grid-column:1/6;align-self:center;padding-right:2vw}.origin-text p{margin:22px 0 10px;max-width:29em;color:var(--muted);font-size:1.1rem}
+.origin-text{grid-column:1/6;align-self:center;padding-right:2vw}.origin-text p{margin:22px 0 10px;max-width:29em;color:var(--muted);font-size:1.1rem}.origin-text p+p{margin-top:0}.origin-text .about-lead{max-width:22em;margin-bottom:18px;color:var(--ink);font-size:clamp(1.25rem,1.7vw,1.6rem);line-height:1.32;letter-spacing:-.015em}
 .origin-a{grid-column:9/13;grid-row:1/3}.origin-b{grid-column:6/9;aspect-ratio:1/1.05;margin-top:7vw}.origin-c{grid-column:5/9;aspect-ratio:4/3;grid-row:2}.origin-a{aspect-ratio:3/4.35}
 @supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.settle img{animation:settle linear both;animation-timeline:view();animation-range:entry 0% cover 62%}@keyframes settle{from{transform:scale(1.16)}to{transform:none}}}}
 
