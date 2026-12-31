@@ -1,7 +1,7 @@
 <section class="wrap story-head"><h1>Rooted in craft. Guided by design.</h1></section>
 <section class="story-wide"><div class="frame settle"><%= pic 'old-fashion-tan', 'wide', sizes: '100vw', eager: true %></div></section>
-<section class="wrap story-text"><p class="big-p">Horology House brings together two worlds: India's established leatherworking knowledge and a European sense of proportion.</p>
-  <div><p>We work with specialist leather craftsmen in India and combine their experience with our own approach to materials, shape and finishing. Every strap is saddle-stitched by hand.</p><p>We are registered in New Delhi and also work from Belgium, and we say plainly where our straps are made. Good accessories do not need to be complicated. They need to be thoughtfully made.</p></div></section>
+<section class="wrap story-text" id="about" aria-labelledby="about-h"><h2 id="about-h">About us</h2><p class="big-p">We work between New Delhi and Belgium, and we make our straps with specialist leather craftsmen in India.</p>
+  <div><p>They bring the leatherworking knowledge. We bring a European sense of proportion and our own approach to materials, shape and finishing. Every strap is saddle-stitched by hand.</p><p>We choose each hide for its grain and character, and keep the design quiet enough to let the watch speak. Watch brands, shops and distributors can order from us directly.</p><p>We say plainly where our straps are made. Good accessories do not need to be complicated. They need to be thoughtfully made.</p></div></section>
 <section class="wrap values" aria-labelledby="val-h"><h2 id="val-h">What we care about</h2>
   <ul>
   <%- [['Materials with character','Natural grain, small variations and distinctive textures make every hide different. We choose leather for its individuality.','ostrich-sand','close'],
@@ -10,3 +10,11 @@
        ['Made to evolve','Good leather gains character with use. A well-worn strap becomes more personal every year.','cow-tuscany-burnished-cognac','hand']].each do |t,x,sl,v| -%>
     <li><div class="frame settle"><%= v == 'worn' ? worn_pic(strap(sl), sizes: '(min-width:1081px) 23vw, 46vw') : pic(sl, v, sizes: '(min-width:900px) 23vw, 46vw') %></div><h3><%= t %></h3><p><%= x %></p></li><%- end -%></ul></section>
 <%= part 'trade' %>
+<section class="wrap company-wrap" aria-label="Company details">
+  <dl class="company">
+    <div><dt>Company</dt><dd>Horology House<br>Pateena is a brand of Horology House.</dd></div>
+    <div><dt>Registered address</dt><dd><address>B-103, Gujranwala Town, Part 1, New Delhi 110009, India</address></dd></div>
+    <div><dt>Contact</dt><dd><a href="tel:+919311778801">+91 93117 78801</a> (India)<br><a href="tel:+32476067486">+32 476 06 74 86</a> (Belgium)</dd></div>
+    <div><dt>GST number</dt><dd>07HJXPS2427G1ZJ</dd></div>
+  </dl>
+</section>
