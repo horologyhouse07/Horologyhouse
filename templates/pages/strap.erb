@@ -39,7 +39,6 @@ views = VIEWS.to_a; views.insert(2, ['worn', 'On the wrist']) if worn?(s) -%>
     </div>
   </div>
 </section>
-<section class="wide-band" aria-label="<%= h name(s) %>, full view"><div class="frame settle"><%= pic s['slug'], 'wide', sizes: '100vw' %></div></section>
 <section class="wrap more"><div class="sec-head"><h2>Similar in colour, different in feel</h2><a class="text-link" href="/straps/">See all straps</a></div>
   <ul class="grid"><%- others.each do |x| -%><%= part 'card', s: x %><%- end -%></ul></section>
 <dialog class="zoom" data-zoom-box aria-label="Enlarged photo"><img alt=""><p></p>
