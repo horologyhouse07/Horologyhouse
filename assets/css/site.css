@@ -43,7 +43,7 @@ button{background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-c
 .site-header{position:fixed;z-index:50;top:max(10px,env(safe-area-inset-top));left:max(var(--gut) - 12px,(100vw - 1680px)/2 + var(--gut) - 12px);right:max(var(--gut) - 12px,(100vw - 1680px)/2 + var(--gut) - 12px);height:var(--hdr);display:flex;align-items:center;gap:clamp(18px,3vw,44px);padding:0 8px 0 18px;border-radius:999px}
 .site-header::before{content:"";position:absolute;inset:0;border-radius:inherit;background:rgba(247,247,245,.78);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);opacity:0;transition:opacity var(--mid),background var(--mid);z-index:-1}
 .site-header.solid::before,.menu-open .site-header::before{opacity:1}
-.brand{min-height:44px;display:flex;align-items:center;text-decoration:none}.logo{height:34px;width:auto}
+.brand{min-height:44px;display:flex;align-items:center;text-decoration:none}.logo{height:34px;width:auto;overflow:visible}.brand .logo{stroke:currentColor;stroke-width:4}
 .nav{display:flex;gap:clamp(14px,1.9vw,30px);margin-right:auto;font-size:.98rem}
 .nav a{text-decoration:none;padding:12px 0;position:relative;white-space:nowrap}
 .nav a::after{content:"";position:absolute;left:0;right:0;bottom:9px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform var(--mid) var(--ease)}
