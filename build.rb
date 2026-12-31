@@ -91,7 +91,7 @@ system('/usr/bin/ruby', 'photos.rb') or abort('Photos could not be prepared')
 VERSION = Time.now.to_i
 Dir["#{OUT}/*"].each { |f| FileUtils.rm_rf(f) unless File.basename(f) == 'img' }
 FileUtils.cp_r 'assets', "#{OUT}/assets"
-File.write("#{OUT}/favicon.svg", MARK.sub('viewBox="0 0 213 335"', 'viewBox="-65 -4 343 343"').sub('fill="currentColor"', 'fill="#1b1613" stroke="#1b1613" stroke-width="8"'))
+File.write("#{OUT}/favicon.svg", MARK.sub('viewBox="0 0 213 335"', 'viewBox="-65 -4 343 343"').sub('fill="currentColor"', 'fill="#5a3a2c" stroke="#5a3a2c" stroke-width="8"'))
 CATALOGUE = STRAPS.map { |s| [s['slug'], { name: full(s), colour: s['colour'], ref: s['ref'], width: s['width'] }] }.to_h
 File.write("#{OUT}/assets/js/catalogue.js", "window.HH=#{JSON.generate(CATALOGUE)};\n")
 

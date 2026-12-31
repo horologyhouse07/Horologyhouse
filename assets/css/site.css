@@ -3,7 +3,7 @@
 :root{
   --page:#ececea;--card:#f7f7f5;--ink:#1b1613;--muted:#615a54;--line:rgba(27,22,19,.15);
   --dark:#1a1310;--dark-2:#2a1f19;--on-dark:#f1ece6;--on-dark-muted:#b9aca0;--line-dark:rgba(241,236,230,.18);
-  --thread:#b3571b;--thread-text:#96460f;--cloth:#bfae97;
+  --logo-p:#5a3a2c;--thread:#b3571b;--thread-text:#96460f;--cloth:#bfae97;
   --r:26px;--r-s:16px;--gut:clamp(18px,3.4vw,56px);--gap:clamp(12px,1.3vw,20px);
   --sec:clamp(88px,11vw,176px);
   --ease:cubic-bezier(.22,.75,.2,1);--ease-io:cubic-bezier(.65,.02,.23,1);
@@ -44,6 +44,8 @@ button{background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-c
 .site-header::before{content:"";position:absolute;inset:0;border-radius:inherit;background:rgba(247,247,245,.78);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);opacity:0;transition:opacity var(--mid),background var(--mid);z-index:-1}
 .site-header.solid::before,.menu-open .site-header::before{opacity:1}
 .brand{min-height:44px;display:flex;align-items:center;text-decoration:none}.logo{height:34px;width:auto;overflow:visible}.brand .logo{stroke:currentColor;stroke-width:4}
+/* the P is brown on light backgrounds and turns light with the other letters on dark ones */
+.logo-p{fill:var(--logo-p);transition:fill var(--mid)}.brand .logo-p{stroke:var(--logo-p);transition:fill var(--mid),stroke var(--mid)}.over-dark .logo-p,.dark-page .logo-p,.footer .logo-p{--logo-p:currentColor}.menu-open .site-header.over-dark:not(.dark-page *) .logo-p{--logo-p:#5a3a2c}
 .nav{display:flex;gap:clamp(14px,1.9vw,30px);margin-right:auto;font-size:.98rem}
 .nav a{text-decoration:none;padding:12px 0;position:relative;white-space:nowrap}
 .nav a::after{content:"";position:absolute;left:0;right:0;bottom:9px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform var(--mid) var(--ease)}
