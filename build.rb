@@ -7,7 +7,8 @@ OUT = 'public'
 read = ->(f) { JSON.parse(File.read("content/#{f}.json")) }
 SITE = read['site']; LEATHERS = read['leathers']; STEPS = read['steps']; FAQ = read['faq']
 STRAPS = CSV.read('content/straps.csv', headers: true).map(&:to_h)
-MARK = File.read('assets/img/mark.svg')
+MARK = File.read('assets/img/mark.svg') # the P on its own, for the browser icon
+LOGO = File.read('assets/img/logo.svg') # the full name
 VIEWS = { 'flat'=>'Laid flat', 'close'=>'Close up', 'hand'=>'In the hand', 'crossed'=>'Buckle and tail', 'case'=>'On a watch case', 'lining'=>'Lining' }
 FAMILIES = { 'smooth'=>'Smooth', 'grained'=>'Grained', 'suede'=>'Suede and nubuck', 'exotic'=>'Exotic', 'embossed'=>'Crocodile pattern' }
 TONES = { 'tan'=>['Tan','#a85a1c'], 'brown'=>['Brown','#5a3a2c'], 'black'=>['Black','#17171c'], 'blue'=>['Blue','#2b4a73'], 'green'=>['Green','#4c5230'], 'red'=>['Red','#6f1a28'], 'neutral'=>['Neutral','#a08a74'] }
@@ -24,7 +25,7 @@ def straps_in(slug) STRAPS.select { |s| s['leather'] == slug } end
 def full(s) [leather(s['leather'])['name'], s['style']].compact.reject(&:empty?).join(' ') end
 def name(s) "#{full(s)}, #{s['colour']}" end
 def word(n) WORDS[n] || n.to_s end
-def mark(cls = '') MARK.sub('<svg ', %(<svg class="mark #{cls}" aria-hidden="true" )) end
+def logo() LOGO.strip.sub('<svg ', '<svg class="logo" aria-hidden="true" ') end
 def alt_for(s, v)
   n = "#{full(s)} strap in #{s['colour'].downcase}"
   { 'flat'=>"#{n}, both halves laid flat", 'close'=>"Close view of the #{n}", 'hand'=>"#{n}, bent in the hand", 'crossed'=>"#{n}, tail crossed over the buckle",
@@ -90,7 +91,7 @@ system('/usr/bin/ruby', 'photos.rb') or abort('Photos could not be prepared')
 VERSION = Time.now.to_i
 Dir["#{OUT}/*"].each { |f| FileUtils.rm_rf(f) unless File.basename(f) == 'img' }
 FileUtils.cp_r 'assets', "#{OUT}/assets"
-File.write("#{OUT}/favicon.svg", MARK.sub('viewBox="0 0 160.87 209.42"', 'viewBox="-24 0 209.42 209.42"').sub('currentColor', '#1b1613'))
+File.write("#{OUT}/favicon.svg", MARK.sub('viewBox="0 0 198 374"', 'viewBox="-88 0 374 374"').sub('currentColor', '#1b1613'))
 CATALOGUE = STRAPS.map { |s| [s['slug'], { name: full(s), colour: s['colour'], ref: s['ref'], width: s['width'] }] }.to_h
 File.write("#{OUT}/assets/js/catalogue.js", "window.HH=#{JSON.generate(CATALOGUE)};\n")
 
