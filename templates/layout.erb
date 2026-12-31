@@ -8,9 +8,9 @@
 <%- if noindex -%><meta name="robots" content="noindex"><%- end -%>
 <%- unless noindex -%><link rel="canonical" href="<%= SITE['url'] + path %>">
 <%= facts(path, title) %><%- end -%>
-<meta property="og:title" content="<%= h title %>"><meta property="og:description" content="<%= h desc %>"><meta property="og:type" content="website">
+<meta property="og:title" content="<%= h title %>"><meta property="og:description" content="<%= h desc %>"><meta property="og:type" content="website"><meta property="og:site_name" content="Pateena">
 <meta name="theme-color" content="<%= cls == 'dark-page' ? '#1a1310' : '#ececea' %>">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/Outfit-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css?v=<%= VERSION %>">
 <script>

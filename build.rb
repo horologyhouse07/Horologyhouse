@@ -95,13 +95,13 @@ File.write("#{OUT}/favicon.svg", MARK.sub('viewBox="0 0 213 335"', 'viewBox="-65
 CATALOGUE = STRAPS.map { |s| [s['slug'], { name: full(s), colour: s['colour'], ref: s['ref'], width: s['width'] }] }.to_h
 File.write("#{OUT}/assets/js/catalogue.js", "window.HH=#{JSON.generate(CATALOGUE)};\n")
 
-HH = 'Horology House'
+HH = 'Pateena' # the brand; Horology House is the company behind it
 page '/', 'home', title: "#{HH}: hand saddle-stitched leather watch straps", desc: 'Leather watch straps in twelve leathers, hand saddle-stitched by specialist craftsmen in India for watch brands, retailers and distributors.', cls: 'home'
 page '/straps/', 'straps', title: "All straps | #{HH}", desc: "Browse #{STRAPS.size} leather watch straps by leather, texture and colour.", nav: 'straps'
 STRAPS.each { |s| l = leather(s['leather']); page "/straps/#{s['slug']}/", 'strap', title: "#{name(s)} watch strap | #{HH}", desc: "#{name(s)} watch strap, reference #{s['ref']}. #{l['short']}", nav: 'straps', locals: { s: s, l: l } }
 page '/leathers/', 'leathers', title: "Leathers and tanning | #{HH}", desc: 'Our twelve leathers up close, and how vegetable and chrome tanning change the way a strap looks, feels and ages.', nav: 'leathers'
 LEATHERS.each_with_index { |l, i| page "/leathers/#{l['slug']}/", 'leather', title: "#{l['name']} watch straps | #{HH}", desc: l['short'], nav: 'leathers', locals: { l: l, nxt: LEATHERS[(i + 1) % LEATHERS.size] } }
-page '/our-crafting-process/', 'craft', title: "Our crafting process | #{HH}", desc: 'How a Horology House strap is made, from choosing the hide to the last check, in eighteen steps.', nav: 'craft', cls: 'dark-page'
+page '/our-crafting-process/', 'craft', title: "Our crafting process | #{HH}", desc: 'How a Pateena strap is made, from choosing the hide to the last check, in eighteen steps.', nav: 'craft', cls: 'dark-page'
 page '/our-story/', 'story', title: "Our story | #{HH}", desc: 'Leatherworking knowledge from India, design guided by Europe.', nav: 'story'
 page '/faq/', 'faq', title: "Questions and answers | #{HH}", desc: 'Lug width, strap length, leather care, tanning and trade orders.', nav: 'faq'
 page '/enquiry/', 'enquiry', title: "Send an enquiry | #{HH}", desc: 'Tell us which straps, widths and quantities you need.', nav: 'enquiry'
