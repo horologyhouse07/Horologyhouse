@@ -24,7 +24,7 @@ views = VIEWS.to_a; views.insert(2, ['worn', 'On the wrist']) if worn?(s) -%>
       <p class="info-note">Prices, widths and lead time are confirmed when we reply.</p>
       <dl class="spec">
         <div><dt>Leather</dt><dd><%= h l['name'] %></dd></div>
-        <%- if l['tanning'] -%><div><dt>Tanning</dt><dd><a href="/leathers/#tanning"><%= h l['tanning'] %></a></dd></div><%- end -%>
+        <%- if l['tanning'] -%><div><dt>Tanning</dt><dd><a href="/faq/#tanning"><%= h l['tanning'] %></a></dd></div><%- end -%>
         <div><dt>Lining</dt><dd><%= h l['lining'] %></dd></div>
         <div><dt>Stitching</dt><dd><%= h s['stitch'] %></dd></div>
         <div><dt>Fitting</dt><dd>Quick-release spring bars</dd></div>

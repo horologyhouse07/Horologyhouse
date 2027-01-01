@@ -4,5 +4,9 @@
   "installCommand": "",
   "buildCommand": "",
   "outputDirectory": "public",
-  "trailingSlash": true
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/leathers", "destination": "/straps/", "permanent": true },
+    { "source": "/leathers/", "destination": "/straps/", "permanent": true }
+  ]
 }

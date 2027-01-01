@@ -1,6 +1,6 @@
 <section class="wrap page-head"><h1>Questions and answers</h1><p>Fit, care, leather and trade orders. If yours is not here, send it with an enquiry.</p></section>
 <div class="wrap faq">
-  <nav class="faq-nav" aria-label="Topics"><%- FAQ.each do |g| -%><a href="#<%= g['group'].downcase.gsub(/\W+/,'-') %>"><%= g['group'] %></a><%- end -%></nav>
+  <nav class="faq-nav" aria-label="Topics"><%- FAQ.each do |g| -%><a href="#<%= g['group'].downcase.gsub(/\W+/,'-') %>"><%= g['group'] %></a><%- end -%><a href="#tanning">How tanning works</a><a href="#leather-words">How to read a leather</a></nav>
   <div>
   <%- FAQ.each_with_index do |g,gi| -%>
   <section id="<%= g['group'].downcase.gsub(/\W+/,'-') %>" class="acc"><h2><%= g['group'] %></h2>
@@ -12,3 +12,4 @@
     <%- end -%></section>
   <%- end -%></div>
 </div>
+<%= part 'tanning' %>

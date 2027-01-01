@@ -70,7 +70,7 @@ def facts(path, title)
     [{ '@type'=>'WebSite', '@id'=>"#{top}/#website", 'name'=>SITE['name'], 'url'=>"#{top}/", 'publisher'=>{ '@id'=>"#{top}/#organization" } },
      { '@type'=>'Organization', '@id'=>"#{top}/#organization", 'name'=>SITE['name'], 'url'=>"#{top}/", 'logo'=>"#{top}/favicon.svg" }]
   elsif (m = path.match(%r{\A/(straps|leathers)/[^/]+/\z}))
-    crumbs = [[m[1] == 'straps' ? 'All straps' : 'Leathers', "/#{m[1]}/"], [title.split(' | ').first, path]]
+    crumbs = [['All straps', '/straps/'], [title.split(' | ').first, path]]
     [{ '@type'=>'BreadcrumbList', 'itemListElement'=>crumbs.each_with_index.map { |(n, u), i| { '@type'=>'ListItem', 'position'=>i + 1, 'name'=>n, 'item'=>top + u } } }]
   end
   data ? %(<script type="application/ld+json">#{JSON.generate('@context'=>'https://schema.org', '@graph'=>data).gsub('</', '<\\/')}</script>) : ''
@@ -99,15 +99,16 @@ HH = 'Pateena' # the brand; Horology House is the company behind it
 page '/', 'home', title: "#{HH}: hand saddle-stitched leather watch straps", desc: 'Leather watch straps in twelve leathers, hand saddle-stitched by specialist craftsmen in India for watch brands, retailers and distributors.', cls: 'home'
 page '/straps/', 'straps', title: "All straps | #{HH}", desc: "Browse #{STRAPS.size} leather watch straps by leather, texture and colour.", nav: 'straps'
 STRAPS.each { |s| l = leather(s['leather']); page "/straps/#{s['slug']}/", 'strap', title: "#{name(s)} watch strap | #{HH}", desc: "#{name(s)} watch strap, reference #{s['ref']}. #{l['short']}", nav: 'straps', locals: { s: s, l: l } }
-page '/leathers/', 'leathers', title: "Leathers and tanning | #{HH}", desc: 'Our twelve leathers up close, and how vegetable and chrome tanning change the way a strap looks, feels and ages.', nav: 'leathers'
-LEATHERS.each_with_index { |l, i| page "/leathers/#{l['slug']}/", 'leather', title: "#{l['name']} watch straps | #{HH}", desc: l['short'], nav: 'leathers', locals: { l: l, nxt: LEATHERS[(i + 1) % LEATHERS.size] } }
+LEATHERS.each_with_index { |l, i| page "/leathers/#{l['slug']}/", 'leather', title: "#{l['name']} watch straps | #{HH}", desc: l['short'], nav: 'straps', locals: { l: l, nxt: LEATHERS[(i + 1) % LEATHERS.size] } }
 page '/our-crafting-process/', 'craft', title: "Our crafting process | #{HH}", desc: 'How a Pateena strap is made, from choosing the hide to the last check, in eighteen steps.', nav: 'craft', cls: 'dark-page'
 page '/our-story/', 'story', title: "Our story | #{HH}", desc: 'Leatherworking knowledge from India, design guided by Europe.', nav: 'story'
-page '/faq/', 'faq', title: "Questions and answers | #{HH}", desc: 'Lug width, strap length, leather care, tanning and trade orders.', nav: 'faq'
+page '/faq/', 'faq', title: "Questions and answers | #{HH}", desc: 'Lug width, strap length, leather care, how tanning works and trade orders.', nav: 'faq'
 page '/enquiry/', 'enquiry', title: "Send an enquiry | #{HH}", desc: 'Tell us which straps, widths and quantities you need.', nav: 'enquiry'
 page '/privacy/', 'privacy', title: "Privacy | #{HH}", desc: 'How we handle the details you send us.', noindex: true
 page '/404.html', '404', title: "Page not found | #{HH}", desc: 'This page does not exist.', noindex: true
 File.write("#{OUT}/sitemap.xml", %(<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n) +
   $listed.map { |u, photos| "<url><loc>#{SITE['url']}#{u}</loc>#{photos.map { |i| "<image:image><image:loc>#{SITE['url']}#{i}</image:loc></image:image>" }.join}</url>\n" }.join + "</urlset>\n")
+# The Leathers page is now part of Straps and Questions. Vercel sends the old address on by itself (vercel.json); this page does it everywhere else.
+File.write("#{OUT}/leathers/index.html", %(<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>All straps | #{HH}</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=/straps/"></head><body><p><a href="/straps/">See all straps</a></p></body></html>\n))
 File.write("#{OUT}/robots.txt", "User-agent: *\nDisallow: /api/\n\nSitemap: #{SITE['url']}/sitemap.xml\n")
 puts "Built #{$pages} pages, #{STRAPS.size} straps, #{LEATHERS.size} leathers."

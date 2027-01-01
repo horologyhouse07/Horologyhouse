@@ -112,17 +112,19 @@ $$('[data-details]').forEach(function(d){var pics=$$('.det-stage picture',d),btn
 /* Collection filters */
 var grid=$('[data-grid]');
 if(grid&&$('[data-filters]')){(function(){
-  var cards=$$('.card',grid),q=new URLSearchParams(location.search),st={family:q.get('type')||'',tone:q.get('colour')||''},none=$('[data-none]'),res=$('[data-result]'),box=$('[data-filters]');
-  function apply(){var n=0;cards.forEach(function(c){var ok=(!st.family||c.dataset.family===st.family)&&(!st.tone||c.dataset.tone===st.tone);c.hidden=!ok;if(ok)n++});
-    res.textContent=n+(n===1?' strap':' straps');none.hidden=n>0;$$('[data-family]',box).forEach(function(b){b.setAttribute('aria-pressed',b.dataset.family===st.family)});$$('[data-tone]',box).forEach(function(b){b.setAttribute('aria-pressed',b.dataset.tone===st.tone)});
-    var u=new URLSearchParams();if(st.family)u.set('type',st.family);if(st.tone)u.set('colour',st.tone);history.replaceState(history.state,'',location.pathname+(u.toString()?'?'+u:''))}
+  var cards=$$('.card',grid),q=new URLSearchParams(location.search),st={family:q.get('type')||'',leather:q.get('leather')||'',tone:q.get('colour')||''},none=$('[data-none]'),res=$('[data-result]'),box=$('[data-filters]'),pick=$('[data-leather-pick]'),about=$('[data-about]');
+  if(!$$('option',pick).some(function(o){return o.value===st.leather}))st.leather='';
+  function apply(){var n=0;cards.forEach(function(c){var ok=(!st.family||c.dataset.family===st.family)&&(!st.leather||c.dataset.leather===st.leather)&&(!st.tone||c.dataset.tone===st.tone);c.hidden=!ok;if(ok)n++});
+    res.textContent=n+(n===1?' strap':' straps');none.hidden=n>0;pick.value=st.leather;about.hidden=!st.leather;if(st.leather){about.href=pick.dataset.base+st.leather+'/';about.textContent='About '+pick.selectedOptions[0].text}$$('[data-family]',box).forEach(function(b){b.setAttribute('aria-pressed',b.dataset.family===st.family)});$$('[data-tone]',box).forEach(function(b){b.setAttribute('aria-pressed',b.dataset.tone===st.tone)});
+    var u=new URLSearchParams();if(st.family)u.set('type',st.family);if(st.leather)u.set('leather',st.leather);if(st.tone)u.set('colour',st.tone);history.replaceState(history.state,'',location.pathname+(u.toString()?'?'+u:''))}
   function change(){if(!document.startViewTransition||calm.matches){apply();return}
     var near=function(c){var r=c.getBoundingClientRect();return !c.hidden&&r.bottom>-200&&r.top<innerHeight+200};
     cards.filter(near).forEach(function(c){c.style.viewTransitionName='c-'+c.dataset.slug});
     var t=morph(function(){apply();cards.forEach(function(c){c.style.viewTransitionName=near(c)?'c-'+c.dataset.slug:''})});
     t.finished.finally(function(){cards.forEach(function(c){c.style.viewTransitionName=''})})}
-  box.addEventListener('click',function(e){var f=e.target.closest('button');if(!f)return;if('family' in f.dataset)st.family=f.dataset.family;if('tone' in f.dataset)st.tone=st.tone===f.dataset.tone?'':f.dataset.tone;change()});
-  $('[data-clear]').addEventListener('click',function(){st={family:'',tone:''};change()});apply();
+  box.addEventListener('click',function(e){var f=e.target.closest('button');if(!f)return;if('family' in f.dataset){st.family=f.dataset.family;st.leather=''}if('tone' in f.dataset)st.tone=st.tone===f.dataset.tone?'':f.dataset.tone;change()});
+  pick.addEventListener('change',function(){st.leather=pick.value;st.family='';change()}); // a leather has one type, so picking one clears the other
+  $('[data-clear]').addEventListener('click',function(){st={family:'',leather:'',tone:''};change()});apply();
 })()}
 
 /* Tanning comparison */
