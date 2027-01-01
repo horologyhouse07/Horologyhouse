@@ -1,7 +1,7 @@
 <section class="wrap page-head"><h1>Leathers</h1><p>Some are quiet, some are not. Start with the surface you like, then see what it is, how it was tanned and how it will age.</p></section>
 <ul class="wrap lgrid">
   <%- LEATHERS.each_with_index do |l,i| -%>
-  <li class="l<%= i % 6 %>"><a href="/leathers/<%= l['slug'] %>/"><span class="frame"><%= pic l['cover'], 'close', sizes: '(min-width:900px) 40vw, 92vw', eager: i < 2 %><%= worn_pic(worn_in(l['slug'])[0], sizes: '56vw', alt: '', cls: 'alt') if worn_in(l['slug']).any? %></span><span class="lg-t"><%= h l['name'] %></span><span class="lg-c"><%= h l['short'] %></span></a></li>
+  <li><a href="/leathers/<%= l['slug'] %>/"><span class="frame"><%= pic l['cover'], 'close', sizes: '(min-width:1081px) 24vw, (min-width:821px) 32vw, 48vw', eager: i < 2 %><%= worn_pic(worn_in(l['slug'])[0], sizes: '(min-width:1081px) 24vw, 48vw', alt: '', cls: 'alt') if worn_in(l['slug']).any? %></span><span class="lg-t"><%= h l['name'] %></span><span class="lg-c"><%= h l['short'] %></span></a></li>
   <%- end -%>
 </ul>
 <section class="tan" id="tanning" data-tan data-on="veg" aria-labelledby="tan-h">
@@ -9,7 +9,7 @@
     <div class="tan-head"><h2 id="tan-h">Two ways to turn a hide into leather</h2>
       <div class="switch on-dark" role="group" aria-label="Choose a tanning method" data-switch><span class="switch-thumb" data-thumb></span><button type="button" aria-pressed="true" data-tan-go="veg">Vegetable</button><button type="button" aria-pressed="false" data-tan-go="chrome">Chrome</button></div></div>
     <div class="tan-grid">
-      <div class="tan-img frame"><%= pic 'shell-cordovan-whisky', 'close', sizes: '(min-width:900px) 40vw, 92vw', cls: 'veg', alt: 'Vegetable-tanned shell cordovan in whisky' %><%= pic 'goat-velvet-moss', 'close', sizes: '(min-width:900px) 40vw, 92vw', cls: 'chrome', alt: 'Chrome-tanned goat velvet in moss green' %></div>
+      <div class="tan-img frame"><%= pic 'shell-cordovan-whisky', 'close', sizes: '(min-width:821px) 30vw, (min-width:560px) 15rem, 92vw', cls: 'veg', alt: 'Vegetable-tanned shell cordovan in whisky' %><%= pic 'goat-velvet-moss', 'close', sizes: '(min-width:821px) 30vw, (min-width:560px) 15rem, 92vw', cls: 'chrome', alt: 'Chrome-tanned goat velvet in moss green' %></div>
       <dl class="tan-dl">
         <%- [['How it works','Hides rest in baths of tannins drawn from bark and plants, then dry slowly.','Hides are treated with chromium salts, which work through the leather much faster.'],
              ['How it feels','Firmer at the start. It softens and takes the shape of your wrist.','Softer and more flexible from the first day.'],
