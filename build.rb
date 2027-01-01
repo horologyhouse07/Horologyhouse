@@ -16,12 +16,23 @@ CARE = {
   'smooth'=>'Wipe with a soft, dry cloth. A little neutral leather cream a few times a year keeps it supple. Let it dry flat if it gets wet, away from heat.',
   'suede'=>'Brush lightly with a soft suede brush, always in one direction. Keep creams and polish away from the nap. Blot water and leave it to dry on its own.',
   'exotic'=>'Wipe gently, following the direction of the grain or scales. Use a conditioner made for exotic leather, sparingly. Keep it out of long, direct sun.' }
+# What a tanning method means for one leather. Shown on strap pages, only where the tanning is confirmed.
+TANNED = {
+  'Vegetable-tanned'=>[['Tanning', 'Vegetable-tanned. Hides rest in baths of tannins drawn from bark and plants, then dry slowly.'], ['How it feels', 'Firmer at the start. It softens and takes the shape of your wrist.'],
+    ['How it ages', 'Deepens in colour and gains a shine with wear. This is patina.'], ['Water and scratches', 'Marks more easily than chrome-tanned leather, though light marks often blend in over time.']],
+  'Chrome-tanned'=>[['Tanning', 'Chrome-tanned. Hides are treated with chromium salts, which work through the leather much faster than plant tannins.'], ['How it feels', 'Soft and flexible from the first day.'],
+    ['How it ages', 'Stays close to its original colour for longer than vegetable-tanned leather.'], ['Water and scratches', 'Generally copes better with a splash or a scuff than vegetable-tanned leather. It is still not waterproof.']] }
 WORDS = { 12=>'Twelve', 34=>'Thirty-four' }
 
 def h(s) ERB::Util.html_escape(s.to_s) end
 def leather(slug) LEATHERS.find { |l| l['slug'] == slug } or abort("No leather called #{slug} in content/leathers.json") end
 def strap(slug) STRAPS.find { |s| s['slug'] == slug } or abort("No strap called #{slug} in content/straps.csv") end
 def straps_in(slug) STRAPS.select { |s| s['leather'] == slug } end
+def leather_link(l) straps_in(l['slug']).size == 1 ? "/straps/#{l['cover']}/" : "/straps/?leather=#{l['slug']}" end
+def leather_facts(l)
+  rows = TANNED[l['tanning']].to_a.reject { |t, _| t == 'Water and scratches' && l['family'] == 'suede' } # a nap does not shrug off water
+  [['Type', FAMILIES[l['family']]]] + rows + [['Lining', l['lining']]] + (l['finish'] ? [['Finish', l['finish']]] : [])
+end
 def full(s) [leather(s['leather'])['name'], s['style']].compact.reject(&:empty?).join(' ') end
 def name(s) "#{full(s)}, #{s['colour']}" end
 def word(n) WORDS[n] || n.to_s end
@@ -69,7 +80,7 @@ def facts(path, title)
   data = if path == '/'
     [{ '@type'=>'WebSite', '@id'=>"#{top}/#website", 'name'=>SITE['name'], 'url'=>"#{top}/", 'publisher'=>{ '@id'=>"#{top}/#organization" } },
      { '@type'=>'Organization', '@id'=>"#{top}/#organization", 'name'=>SITE['name'], 'url'=>"#{top}/", 'logo'=>"#{top}/favicon.svg" }]
-  elsif (m = path.match(%r{\A/(straps|leathers)/[^/]+/\z}))
+  elsif path.match?(%r{\A/straps/[^/]+/\z})
     crumbs = [['All straps', '/straps/'], [title.split(' | ').first, path]]
     [{ '@type'=>'BreadcrumbList', 'itemListElement'=>crumbs.each_with_index.map { |(n, u), i| { '@type'=>'ListItem', 'position'=>i + 1, 'name'=>n, 'item'=>top + u } } }]
   end
@@ -99,7 +110,6 @@ HH = 'Pateena' # the brand; Horology House is the company behind it
 page '/', 'home', title: "#{HH}: hand saddle-stitched leather watch straps", desc: 'Leather watch straps in twelve leathers, hand saddle-stitched by specialist craftsmen in India for watch brands, retailers and distributors.', cls: 'home'
 page '/straps/', 'straps', title: "All straps | #{HH}", desc: "Browse #{STRAPS.size} leather watch straps by leather, texture and colour.", nav: 'straps'
 STRAPS.each { |s| l = leather(s['leather']); page "/straps/#{s['slug']}/", 'strap', title: "#{name(s)} watch strap | #{HH}", desc: "#{name(s)} watch strap, reference #{s['ref']}. #{l['short']}", nav: 'straps', locals: { s: s, l: l } }
-LEATHERS.each_with_index { |l, i| page "/leathers/#{l['slug']}/", 'leather', title: "#{l['name']} watch straps | #{HH}", desc: l['short'], nav: 'straps', locals: { l: l, nxt: LEATHERS[(i + 1) % LEATHERS.size] } }
 page '/our-crafting-process/', 'craft', title: "Our crafting process | #{HH}", desc: 'How a Pateena strap is made, from choosing the hide to the last check, in eighteen steps.', nav: 'craft', cls: 'dark-page'
 page '/our-story/', 'story', title: "Our story | #{HH}", desc: 'Leatherworking knowledge from India, design guided by Europe.', nav: 'story'
 page '/faq/', 'faq', title: "Questions and answers | #{HH}", desc: 'Lug width, strap length, leather care, how tanning works and trade orders.', nav: 'faq'
@@ -108,7 +118,10 @@ page '/privacy/', 'privacy', title: "Privacy | #{HH}", desc: 'How we handle the 
 page '/404.html', '404', title: "Page not found | #{HH}", desc: 'This page does not exist.', noindex: true
 File.write("#{OUT}/sitemap.xml", %(<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n) +
   $listed.map { |u, photos| "<url><loc>#{SITE['url']}#{u}</loc>#{photos.map { |i| "<image:image><image:loc>#{SITE['url']}#{i}</image:loc></image:image>" }.join}</url>\n" }.join + "</urlset>\n")
-# The Leathers page is now part of Straps and Questions. Vercel sends the old address on by itself (vercel.json); this page does it everywhere else.
-File.write("#{OUT}/leathers/index.html", %(<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>All straps | #{HH}</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=/straps/"></head><body><p><a href="/straps/">See all straps</a></p></body></html>\n))
+# Everything about a leather is on its strap pages. Vercel sends the old leather addresses on by itself (vercel.json); these small pages do it everywhere else.
+LEATHERS.map { |l| ["/leathers/#{l['slug']}/", "/straps/#{l['cover']}/"] }.unshift(['/leathers/', '/straps/']).each do |old, to|
+  FileUtils.mkdir_p "#{OUT}#{old}"
+  File.write("#{OUT}#{old}index.html", %(<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>This page has moved | #{HH}</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=#{to}"></head><body><p><a href="#{to}">See the straps</a></p></body></html>\n))
+end
 File.write("#{OUT}/robots.txt", "User-agent: *\nDisallow: /api/\n\nSitemap: #{SITE['url']}/sitemap.xml\n")
 puts "Built #{$pages} pages, #{STRAPS.size} straps, #{LEATHERS.size} leathers."

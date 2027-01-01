@@ -6,14 +6,14 @@
       <%- FAMILIES.each do |k,t| -%><button type="button" aria-pressed="false" data-family="<%= k %>"><%= t %></button><%- end -%>
     </div>
     <div class="filters-r">
-    <label class="pick"><span class="sr">Choose a leather</span><select data-leather-pick data-base="/leathers/"><option value="">All leathers</option><%- LEATHERS.each do |l| -%><option value="<%= l['slug'] %>"><%= h l['name'] %></option><%- end -%></select><%= icon 'down' %></label>
+    <label class="pick"><span class="sr">Choose a leather</span><select data-leather-pick><option value="">All leathers</option><%- LEATHERS.each do |l| -%><option value="<%= l['slug'] %>"><%= h l['name'] %></option><%- end -%></select><%= icon 'down' %></label>
     <div class="tones" role="group" aria-label="Filter by colour">
       <%- TONES.each do |k,(t,c)| -%><button type="button" aria-pressed="false" data-tone="<%= k %>" aria-label="<%= t %>" title="<%= t %>" style="--c:<%= c %>"></button><%- end -%>
     </div></div>
   </div>
 </div>
 <section class="wrap" aria-label="Straps">
-  <p class="result"><span role="status" data-result><%= STRAPS.size %> straps</span><a class="text-link" data-about hidden></a></p>
+  <p class="result" role="status" data-result><%= STRAPS.size %> straps</p>
   <ul class="grid" data-grid><%- STRAPS.each do |s| -%><%= part 'card', s: s %><%- end -%></ul>
   <div class="none" data-none hidden><p>No strap matches both filters yet.</p><button class="pill pill-line" type="button" data-clear>Clear filters</button></div>
 </section>

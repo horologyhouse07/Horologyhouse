@@ -112,10 +112,10 @@ $$('[data-details]').forEach(function(d){var pics=$$('.det-stage picture',d),btn
 /* Collection filters */
 var grid=$('[data-grid]');
 if(grid&&$('[data-filters]')){(function(){
-  var cards=$$('.card',grid),q=new URLSearchParams(location.search),st={family:q.get('type')||'',leather:q.get('leather')||'',tone:q.get('colour')||''},none=$('[data-none]'),res=$('[data-result]'),box=$('[data-filters]'),pick=$('[data-leather-pick]'),about=$('[data-about]');
+  var cards=$$('.card',grid),q=new URLSearchParams(location.search),st={family:q.get('type')||'',leather:q.get('leather')||'',tone:q.get('colour')||''},none=$('[data-none]'),res=$('[data-result]'),box=$('[data-filters]'),pick=$('[data-leather-pick]');
   if(!$$('option',pick).some(function(o){return o.value===st.leather}))st.leather='';
   function apply(){var n=0;cards.forEach(function(c){var ok=(!st.family||c.dataset.family===st.family)&&(!st.leather||c.dataset.leather===st.leather)&&(!st.tone||c.dataset.tone===st.tone);c.hidden=!ok;if(ok)n++});
-    res.textContent=n+(n===1?' strap':' straps');none.hidden=n>0;pick.value=st.leather;about.hidden=!st.leather;if(st.leather){about.href=pick.dataset.base+st.leather+'/';about.textContent='About '+pick.selectedOptions[0].text}$$('[data-family]',box).forEach(function(b){b.setAttribute('aria-pressed',b.dataset.family===st.family)});$$('[data-tone]',box).forEach(function(b){b.setAttribute('aria-pressed',b.dataset.tone===st.tone)});
+    res.textContent=n+(n===1?' strap':' straps');none.hidden=n>0;pick.value=st.leather;$$('[data-family]',box).forEach(function(b){b.setAttribute('aria-pressed',b.dataset.family===st.family)});$$('[data-tone]',box).forEach(function(b){b.setAttribute('aria-pressed',b.dataset.tone===st.tone)});
     var u=new URLSearchParams();if(st.family)u.set('type',st.family);if(st.leather)u.set('leather',st.leather);if(st.tone)u.set('colour',st.tone);history.replaceState(history.state,'',location.pathname+(u.toString()?'?'+u:''))}
   function change(){if(!document.startViewTransition||calm.matches){apply();return}
     var near=function(c){var r=c.getBoundingClientRect();return !c.hidden&&r.bottom>-200&&r.top<innerHeight+200};

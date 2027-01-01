@@ -7,6 +7,18 @@
   "trailingSlash": true,
   "redirects": [
     { "source": "/leathers", "destination": "/straps/", "permanent": true },
-    { "source": "/leathers/", "destination": "/straps/", "permanent": true }
+    { "source": "/leathers/", "destination": "/straps/", "permanent": true },
+    { "source": "/leathers/shell-cordovan/", "destination": "/straps/shell-cordovan-whisky/", "permanent": true },
+    { "source": "/leathers/cow-tuscany/", "destination": "/straps/cow-tuscany-burnished-cognac/", "permanent": true },
+    { "source": "/leathers/ostrich-leg/", "destination": "/straps/ostrich-leg-chestnut/", "permanent": true },
+    { "source": "/leathers/ostrich/", "destination": "/straps/ostrich-blue/", "permanent": true },
+    { "source": "/leathers/shark/", "destination": "/straps/shark-navy/", "permanent": true },
+    { "source": "/leathers/old-fashion/", "destination": "/straps/old-fashion-forest/", "permanent": true },
+    { "source": "/leathers/crococalf-panama/", "destination": "/straps/crococalf-panama-blue/", "permanent": true },
+    { "source": "/leathers/goat-velvet/", "destination": "/straps/goat-velvet-burgundy/", "permanent": true },
+    { "source": "/leathers/oily-nubuck/", "destination": "/straps/oily-nubuck-navy/", "permanent": true },
+    { "source": "/leathers/cow-denver/", "destination": "/straps/cow-denver-olive/", "permanent": true },
+    { "source": "/leathers/stag/", "destination": "/straps/stag-black/", "permanent": true },
+    { "source": "/leathers/cow-maine/", "destination": "/straps/cow-maine-espresso/", "permanent": true }
   ]
 }

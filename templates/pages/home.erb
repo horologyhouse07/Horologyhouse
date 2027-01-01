@@ -25,7 +25,7 @@
     <div class="rail-btns"><button class="round" type="button" data-rail-prev aria-label="Previous leathers"><%= icon 'left' %></button><button class="round" type="button" data-rail-next aria-label="More leathers"><%= icon 'right' %></button></div></div>
   <ul class="rail" data-rail>
     <%- LEATHERS.each do |l| -%>
-    <li><a href="/leathers/<%= l['slug'] %>/" draggable="false"><span class="frame"><%= pic l['cover'], 'close', sizes: '(min-width:1100px) 25vw, (min-width:700px) 38vw, 74vw' %><%= worn_pic(worn_in(l['slug'])[0], sizes: '(min-width:1100px) 25vw, 38vw', alt: '', cls: 'alt') if worn_in(l['slug']).any? %></span><span class="rail-t"><%= h l['name'] %></span><span class="rail-c"><%= h l['short'] %></span></a></li>
+    <li><a href="<%= leather_link l %>" draggable="false"><span class="frame"><%= pic l['cover'], 'close', sizes: '(min-width:1100px) 25vw, (min-width:700px) 38vw, 74vw' %><%= worn_pic(worn_in(l['slug'])[0], sizes: '(min-width:1100px) 25vw, 38vw', alt: '', cls: 'alt') if worn_in(l['slug']).any? %></span><span class="rail-t"><%= h l['name'] %></span><span class="rail-c"><%= h l['short'] %></span></a></li>
     <%- end -%>
   </ul>
 </section>
