@@ -2,7 +2,7 @@
   <div class="trade">
     <h2>Buying for a shop, a brand or a collection?</h2>
     <div><p>Choose the straps you like, tell us the widths and quantities, and send one enquiry. We come back to you with prices and lead time.</p>
-    <p>We also do personalised logo engraving, so your straps can carry your own mark.</p>
+    <%- unless binding.local_variable_defined?(:engraving) -%><p>We also do personalised logo engraving, so your straps can carry your own mark.</p><%- end -%>
     <a class="pill pill-light big" href="/enquiry/">Send an enquiry</a></div>
   </div>
 </section>

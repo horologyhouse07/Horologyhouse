@@ -8,8 +8,12 @@
        ['Thoughtful craftsmanship','From cutting to stitching to the final assembly, we believe quality lives in the details.','cow-denver-olive','crossed'],
        ['Timeless design','Considered proportions, understated details and versatile colours. Our straps complement a watch, they do not compete with it.','cow-maine-espresso','worn'],
        ['Made to evolve','Good leather gains character with use. A well-worn strap becomes more personal every year.','cow-tuscany-burnished-cognac','hand']].each do |t,x,sl,v| -%>
-    <li><div class="frame settle"><%= v == 'worn' ? worn_pic(strap(sl), sizes: '(min-width:1081px) 23vw, 46vw') : pic(sl, v, sizes: '(min-width:900px) 23vw, 46vw') %></div><h3><%= t %></h3><p><%= x %></p></li><%- end -%></ul></section>
-<%= part 'trade' %>
+    <li><div class="frame settle"><%= v == 'worn' ? worn_pic(strap(sl), sizes: '(min-width:1081px) 23vw, 46vw') : pic(sl, v, sizes: '(min-width:900px) 23vw, 46vw') %></div><h3><%= t %></h3><p><%= x %></p></li><%- end -%></ul>
+  <ul class="promise">
+    <li><h3>Your logo, engraved</h3><p>Selling under your own name? We offer personalised logo engraving, so every strap carries your mark.</p></li>
+    <li><h3>Unbeatable prices</h3><p>If you find a comparable strap for less, show us proof of the lower price and we will match it.</p></li>
+  </ul></section>
+<%= part 'trade', engraving: false %>
 <section class="wrap company-wrap" aria-label="Company details">
   <dl class="company">
     <div><dt>Company</dt><dd>Horology House<br>Pateena is a brand of Horology House.</dd></div>
