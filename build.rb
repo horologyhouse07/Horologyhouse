@@ -123,5 +123,6 @@ LEATHERS.map { |l| ["/leathers/#{l['slug']}/", "/straps/#{l['cover']}/"] }.unshi
   FileUtils.mkdir_p "#{OUT}#{old}"
   File.write("#{OUT}#{old}index.html", %(<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>This page has moved | #{HH}</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=#{to}"></head><body><p><a href="#{to}">See the straps</a></p></body></html>\n))
 end
+FileUtils.mkdir_p "#{OUT}/dashboard"; FileUtils.cp 'templates/dashboard.html', "#{OUT}/dashboard/index.html" # private: the numbers need a password, see api/stats.mjs
 File.write("#{OUT}/robots.txt", "User-agent: *\nDisallow: /api/\n\nSitemap: #{SITE['url']}/sitemap.xml\n")
 puts "Built #{$pages} pages, #{STRAPS.size} straps, #{LEATHERS.size} leathers."

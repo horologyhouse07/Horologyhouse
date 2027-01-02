@@ -12,6 +12,8 @@ FileUtils.rm_rf OUT; FileUtils.mkdir_p OUT
 system('cp', '-Rc', 'public/.', OUT) or abort('Could not copy the site')
 Dir["#{OUT}/**/.DS_Store"].each { |f| FileUtils.rm_f f }
 File.write("#{OUT}/.nojekyll", '')
+FileUtils.rm_rf "#{OUT}/dashboard" # the dashboard and the visit counter work only on Vercel
+Dir["#{OUT}/**/*.html"].each { |f| File.write(f, File.read(f, encoding: 'UTF-8').sub(%(<script src="/_vercel/insights/script.js" defer></script>\n), '')) }
 changed = 0
 Dir["#{OUT}/**/*.{html,css,js}"].each do |f|
   s = File.read(f, encoding: 'UTF-8')
