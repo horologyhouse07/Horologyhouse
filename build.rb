@@ -113,7 +113,7 @@ STRAPS.each { |s| l = leather(s['leather']); page "/straps/#{s['slug']}/", 'stra
 page '/our-crafting-process/', 'craft', title: "Our crafting process | #{HH}", desc: 'How a Pateena strap is made, from choosing the hide to the last check, in eighteen steps.', nav: 'craft', cls: 'dark-page'
 page '/our-story/', 'story', title: "Our story | #{HH}", desc: 'Leatherworking knowledge from India, design guided by Europe.', nav: 'story'
 page '/faq/', 'faq', title: "Questions and answers | #{HH}", desc: 'Lug width, strap length, leather care, how tanning works and trade orders.', nav: 'faq'
-page '/enquiry/', 'enquiry', title: "Send an enquiry | #{HH}", desc: 'Tell us which straps, widths and quantities you need.', nav: 'enquiry'
+page '/enquiry/', 'enquiry', title: "Send an enquiry | #{HH}", desc: 'Tell us which straps, widths and quantities you need, and if you would like your logo engraved.', nav: 'enquiry'
 page '/privacy/', 'privacy', title: "Privacy | #{HH}", desc: 'How we handle the details you send us.', noindex: true
 page '/404.html', '404', title: "Page not found | #{HH}", desc: 'This page does not exist.', noindex: true
 File.write("#{OUT}/sitemap.xml", %(<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n) +

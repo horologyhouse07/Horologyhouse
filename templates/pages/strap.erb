@@ -30,6 +30,7 @@ views = VIEWS.to_a; views.insert(2, ['worn', 'On the wrist']) if worn?(s) -%>
         <%- if l['finish'] -%><div><dt>Finish</dt><dd><%= h l['finish'] %></dd></div><%- end -%>
         <div><dt>Stitching</dt><dd><%= h s['stitch'] %></dd></div>
         <div><dt>Fitting</dt><dd>Quick-release spring bars</dd></div>
+        <div><dt>Your logo</dt><dd><a href="/faq/#trade-orders">Personalised engraving available</a></dd></div>
         <div><dt>Width shown</dt><dd><%= s['width'] %> mm</dd></div>
         <div><dt>Reference</dt><dd><%= s['ref'] %></dd></div>
       </dl>

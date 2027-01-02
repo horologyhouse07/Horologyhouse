@@ -8,7 +8,7 @@
     <div class="f2"><label>Email<input name="email" type="email" autocomplete="email" inputmode="email" required></label><label>Country<input name="country" autocomplete="country-name" required></label></div>
     <fieldset><legend>You are buying for</legend><div class="chips"><%- ['A watch brand','A shop','Distribution','A collection','Something else'].each_with_index do |t,i| -%><label class="chip"><input type="radio" name="buying_for" value="<%= t %>"<%= ' checked' if i.zero? %>><span><%= t %></span></label><%- end -%></div></fieldset>
     <div class="f2"><label><span>Widths needed <em>optional</em></span><input name="widths" placeholder="For example 18, 20 and 22 mm"></label><label><span>Rough quantity <em>optional</em></span><input name="quantity" inputmode="numeric"></label></div>
-    <label><span>Message <em>optional</em></span><textarea name="message" rows="5"></textarea></label>
+    <label><span>Message <em>optional</em></span><textarea name="message" rows="5" placeholder="Anything else we should know? For example, if you would like your logo engraved"></textarea></label>
     <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
     <button class="pill pill-solid big" type="submit" data-send><span>Send enquiry</span></button>
     <p class="info-note">We use your details only to answer you. <a href="/privacy/">Privacy</a></p>
